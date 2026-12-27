@@ -26,3 +26,57 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           BRANCH_NAME: main
           THEME: nord_dark
+          UTC_OFFSET: "-3"
+          AUTO_PUSH: false
+
+      - name: Apply brand palette and fonts to SVGs
+        run: |
+          python3 - <<'EOF'
+          import glob, re
+
+          color_map = {
+              "#2e3440": "#0f2942",  # Fundo primário
+              "#3b4252": "#133352",  # Superfície secundária
+              "#434c5e": "#1a4168",  # Detalhes sutis
+              "#4c566a": "#0284c7",  # Bordas / linhas de destaque
+              "#d8dee9": "#e2e8f0",  # Texto secundário
+              "#e5e9f0": "#f8fafc",  # Texto claro
+              "#eceff4": "#ffffff",  # Texto principal
+              "#8fbcbb": "#0d9488",  # Accent (Teal)
+              "#88c0d0": "#0284c7",  # Destaque principal
+              "#81a1c1": "#0284c7",  # Destaque secundário
+              "#5e81ac": "#0d9488",  # Accent secundário
+          }
+
+          for path in glob.glob("profile-summary-card-output/nord_dark/*.svg"):
+              with open(path, "r", encoding="utf-8") as f:
+                  svg = f.read()
+
+              for old, new in color_map.items():
+                  svg = re.sub(re.escape(old), new, svg, flags=re.IGNORECASE)
+
+              # Injeta fontes da marca (usa Inter / JetBrains Mono se instaladas no sistema do visitante)
+              svg = re.sub(
+                  r"font-family:\s*[^;\"']+",
+                  "font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+                  svg,
+              )
+              svg = re.sub(
+                  r"(<text[^>]*class=\"[^\"]*(?:stat|num|value|tick)[^\"]*\"[^>]*)(>)",
+                  r"\1 style=\"font-family: 'JetBrains Mono', ui-monospace, monospace;\"\2",
+                  svg,
+              )
+
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(svg)
+          EOF
+
+      - name: Commit and push generated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-summary-card-output/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(stats): update branded GitHub summary SVGs"
+            git push
+          fi
