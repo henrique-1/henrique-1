@@ -7,7 +7,8 @@ on:
     paths-ignore:
       - "profile-summary-card-output/**"
   schedule:
-    - cron: "0 0 * * *"
+    # Executa todo dia 1º de cada mês às 00:00 (horário de Brasília, UTC-3)
+    - cron: "0 3 1 * *"
   workflow_dispatch:
 
 jobs:
