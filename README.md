@@ -89,8 +89,11 @@ Habituado a atuar em equipes remotas utilizando metodologias ágeis (**Scrum/Kan
 ### 📊 Estatísticas no GitHub
 
 <div align="center">
-  <img height="170em" src="https://github-readme-stats.vercel.app/api?username=henrique-1&show_icons=true&bg_color=0f2942&title_color=0284c7&icon_color=0d9488&text_color=f8fafc&border_color=0284c7&border_radius=8" alt="GitHub Stats" />
-  <img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=henrique-1&layout=compact&langs_count=6&bg_color=0f2942&title_color=0284c7&text_color=f8fafc&border_color=0284c7&border_radius=8" alt="Top Languages" />
+  <img src="./profile-summary-card-output/nord_dark/0-profile-details.svg" alt="Resumo do Perfil" />
+  <br />
+  <img src="./profile-summary-card-output/nord_dark/3-stats.svg" alt="Estatísticas" />
+  <img src="./profile-summary-card-output/nord_dark/1-repos-per-language.svg" alt="Repositórios por Linguagem" />
+  <img src="./profile-summary-card-output/nord_dark/2-most-commit-language.svg" alt="Linguagens com Mais Commits" />
 </div>
 
 ---
